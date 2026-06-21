@@ -1,0 +1,53 @@
+<html> 
+    <head> 
+        <title>Form Validation</title> 
+        <script src="script.js"> 
+</script> 
+    </head> 
+    <body> 
+        <form action="#" method="get" autocomplete="on" onsubmit=" return validateForm()"> 
+            <fieldset> 
+                <legend> Personal details</legend> 
+                FirstName:<input type="text" id="name1" placeholder="Enter your first           
+name"><br><br> 
+                Lastname:<input type="text" id="name2" placeholder="Enter your last 
+name"><br><br> 
+                Email:<input type="email" id="user-email" size="30" placeholder="abc@gmail.com or 
+abc@hotmail.com"><br><br> 
+                phone :<input type="tel" id="phone" ><br><br> 
+                Password:<input type="password" id="pwd"><br><br> 
+                <input type="submit" value="Submit"> 
+            </fieldset> 
+        </form> 
+    </body> 
+</html> 
+ 
+ 
+ 
+ 
+ 
+Script.js 
+function validateForm(){ 
+   var firstname=document.getElementById("name1").value; 
+   var lastname=document.getElementById("name2").value;  
+var password=document.getElementById("pwd").value;  
+var email=document.getElementById("user-email").value;  
+var phonenumber=document.getElementById("phone").value; 
+var emailRegex = /^[\w.-]+@(gmail\.com|hotmail\.com)$/; 
+if (!emailRegex.test(email)) { 
+        alert("Email–must be valid email and ends with @gmail.com or @hotmail.com"); 
+        return false; 
+    } 
+var phoneRegex = /^(9841\d{6}|9851\d{6}|980\d{7})$/; 
+ if (!phoneRegex.test(phone)) { 
+        alert("Enter a valid  Phone Number:NTC: 9841****** or 9851****** , NCELL: 980*******"); 
+        return false; 
+    } 
+ var passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W]).{12,}$/; 
+ if (!passwordRegex.test(password)) { 
+        alert("password must contain one capital letter, one small letter, 1 num,one special 
+symbol."); 
+        return false; } 
+    alert("Form Submitted Successfully"); 
+    return true; 
+} 
